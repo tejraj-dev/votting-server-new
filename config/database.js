@@ -7,7 +7,7 @@ let db;
 
 function getDb() {
   if (!db) {
-    db = new Database(path.resolve(DB_PATH));
+    db = new Database(DB_PATH === ':memory:' ? ':memory:' : path.resolve(DB_PATH));
     db.pragma('journal_mode = WAL');
     db.pragma('foreign_keys = ON');
     initializeSchema();
